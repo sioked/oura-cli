@@ -1,0 +1,43 @@
+{
+  "name": "oura-cli",
+  "version": "0.1.0",
+  "description": "Unofficial CLI for Oura API v2 (OAuth2) — pull readiness/sleep/activity for analysis",
+  "author": "Ed Siok",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "oura": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "update:openapi": "mkdir -p openapi && curl -fsSL https://cloud.ouraring.com/v2/static/json/openapi-1.29.json -o openapi/openapi.json",
+    "gen:types": "openapi-typescript openapi/openapi.json -o src/types/generated.ts",
+    "refresh:types": "npm run update:openapi && npm run gen:types",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "commander": "13.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.17",
+    "openapi-typescript": "7.9.1",
+    "tsup": "8.5.1",
+    "typescript": "5.9.3"
+  }
+}
